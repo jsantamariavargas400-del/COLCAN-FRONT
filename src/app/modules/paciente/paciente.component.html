@@ -1,0 +1,37 @@
+<div class="mt-3">
+    
+<div class="d-flex justify-content-between">
+        <h4>Lista de pacientes</h4>
+        <button class="btn btn-primary" (click)="crear()">Crear</button>
+    </div>
+    <hr>
+    <table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>tipoDocumento</th>
+            <th>numeroDocumento</th>
+            <th>correoElectronico</th>
+            <th>fechaNacimiento</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody *ngIf="pacientes$ | async as paciente">
+        <tr *ngFor="let p of paciente">
+                <td>{{p.nombres}}</td>       
+                <td>{{p.apellidos}}</td>  
+                <td>{{p.tipoDocumento}}</td>  
+                <td>{{p.numeroDocumento}}</td>  
+                <td>{{p.correoElectronico}}</td>  
+                <td>{{p.fechaNacimiento}}</td>  
+                <div>
+                    <button class="btn btn-primary" (click)="view(p.id)" >Ver</button>
+                    <button class="btn btn-danger" (click)="delete(p.id)" >Delete</button>
+                </div>
+        </tr>
+    </tbody>
+</table>
+</div>
+
+

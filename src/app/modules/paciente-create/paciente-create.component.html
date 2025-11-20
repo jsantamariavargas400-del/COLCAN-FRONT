@@ -1,0 +1,99 @@
+
+<div class="container">
+
+    <div class="col mt-3">
+        <h2 *ngIf="!modoEdicion">Crear</h2>
+        <h2 *ngIf="modoEdicion">Actualizar</h2>
+    </div>
+
+    <hr>
+
+<form [formGroup]="form" (ngSubmit)="guardar()">
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label>Nombres</label>
+            <input type="text" class="form-control" formControlName="Nombres">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Apellidos</label>
+            <input type="text" class="form-control" formControlName="Apellidos">
+        </div>
+
+
+        <div class="col-md-6 mb-3">
+            <label>Tipo Documento</label>
+            <select class="form-control" formControlName="TipoDocumento_Id">
+                <option value="">Seleccione</option>
+                <option *ngFor="let item of tiposDocumentos$ | async" [value]="item.id">
+                    {{ item.nombre }}
+                </option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Número documento</label>
+            <input type="text" class="form-control" formControlName="NumeroDocumento">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Telefono</label>
+            <input type="text" class="form-control" formControlName="Telefono">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>correoElectronico</label>
+            <input type="text" class="form-control" formControlName="CorreoElectronico">
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" formControlName="Cotizante" id="cotizante">
+                <label class="form-check-label" for="cotizante">
+                    Cotizante
+                </label>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" formControlName="Activo" id="Activo">
+                <label class="form-check-label" for="Activo">
+                    Activo
+                </label>
+            </div>
+        </div>
+      
+        <div class="col-md-6 mb-3">
+            <label>Genero</label>
+            <select class="form-control" formControlName="Genero_id">
+                <option value="">Seleccione</option>
+                <option *ngFor="let item of generos$ | async" [value]="item.id">
+                    {{ item.nombre }}
+                </option>
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label>Fecha Nacimiento</label>
+            <input type="date" class="form-control" formControlName="FechaNacimiento">
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label>Direccion</label>
+            <input type="text" class="form-control" formControlName="Direccion">
+        </div>
+
+            <div class="col-md-6 mb-3">
+            <label>Sucursal</label>
+            <select class="form-control" formControlName="SubRed_Id">
+                <option value="">Seleccione</option>
+                <option *ngFor="let item of subRed$ | async" [value]="item.id">
+                    {{ item.nombre }}
+                </option>
+            </select>
+        </div>
+
+
+        <button type="submit" class="btn btn-primary">
+                    {{modoEdicion? 'Actualizar':'Crear'}}
+        </button>
+
+    </div>
+</form>
+</div>
